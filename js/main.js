@@ -34,7 +34,8 @@ function render(data) {
 }
 
 try {
-  render(await getAirWithFallback(43.8563, 18.4131));
+  const { lat = 43.8563, lon = 18.4131 } = loadSettings();
+  render(await getAirWithFallback(lat, lon));
 } catch (error) {
   console.error(error);
   el('status').textContent = 'Could not load air quality data.';

@@ -1,3 +1,6 @@
+import { loadSettings } from './storage.js';
+const { lat = 43.8563, lon = 18.4131 } = loadSettings();
+
 const URL_TREND =
   'https://air-quality-api.open-meteo.com/v1/air-quality' +
   '?latitude=43.8563&longitude=18.4131&hourly=us_aqi' +

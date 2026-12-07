@@ -18,6 +18,5 @@ form.addEventListener('submit', event => {
     return;
   }
 
-  saveSettings({ profile: profile.value, threshold: value });
-  message.textContent = 'Saved.';
+  saveSettings({ ...loadSettings(), profile: profile.value, threshold: value });
 });

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zrak · Map</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/charts.js"></script>
+
+<body>
+  <header>
+    <nav>
+      <a href="map.html" aria-current >Map</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>Stations</h1>
+  <p id="map-message" role="status"></p>
+  <div id="map"></div>
+  <ul id="legend"></ul>
+  <p><small>Data: World Air Quality Index Project and originating agencies</small></p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/map.js"></script>
+
+</body>
+</html>

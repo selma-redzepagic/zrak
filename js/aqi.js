@@ -1,4 +1,4 @@
-const LEVELS = [
+export const LEVELS = [
   { max: 50,       key: 'good',          label: 'Good',                           color: '#009966', textColor: '#000' },
   { max: 100,      key: 'moderate',      label: 'Moderate',                       color: '#ffde33', textColor: '#000' },
   { max: 150,      key: 'sensitive',     label: 'Unhealthy for sensitive groups', color: '#ff9933', textColor: '#000' },
