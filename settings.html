@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zrak · Settings</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="settings.html" aria-current="page">Settings</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>Settings</h1>
+  <form id="settings-form" novalidate>
+    <p>
+      <label for="profile">Sensitivity profile</label>
+      <select id="profile">
+        <option value="general">General</option>
+        <option value="asthma">Asthma</option>
+        <option value="child">Child</option>
+        <option value="elderly">Elderly</option>
+      </select>
+    </p>
+    <p>
+      <label for="threshold">Warn me above AQI</label>
+      <input id="threshold" type="number" min="1" max="500">
+    </p>
+    <button type="submit">Save</button>
+    <p id="message" role="status"></p>
+  </form>
+</main>
+
+  <footer></footer>
+
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { getAirWithFallback } from './api.js';
 import { getLevel, getAdvice } from './aqi.js';
+import { loadSettings } from './storage.js';
 
-// shortcut for finding an element by its id
 const el = id => document.getElementById(id);
 
 function render(data) {
@@ -9,21 +9,28 @@ function render(data) {
   if (!level) {
     el('status').textContent = 'No reading available';
     return;
-  if (data.isSample) {
-  el('status').textContent += ' (SAMPLE DATA, not live)';
-}  
+  }
+
+  const settings = loadSettings();
+  let advice = getAdvice(level.key, settings.profile);
+  if (data.aqi > settings.threshold) {
+    advice = `Above your limit of ${settings.threshold}. ${advice}`;
   }
 
   el('aqi-value').textContent = data.aqi;
   el('gauge').style.backgroundColor = level.color;
   el('gauge').style.color = level.textColor;
   el('status').textContent = level.label;
-  el('advice').textContent = getAdvice(level.key);
+  el('advice').textContent = advice;
   el('pm25').textContent = data.iaqi.pm25?.v ?? '-';
   el('pm10').textContent = data.iaqi.pm10?.v ?? '-';
   el('station').textContent =
     `${data.city.name}, measured ${data.time.s}. ` +
     `Sources: ${data.attributions.map(a => a.name).join(', ')}`;
+
+  if (data.isSample) {
+    el('status').textContent += ' (SAMPLE DATA, not live)';
+  }
 }
 
 try {
