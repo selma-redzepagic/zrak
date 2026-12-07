@@ -1,4 +1,4 @@
-import { getCurrentAir } from './api.js';
+import { getAirWithFallback } from './api.js';
 import { getLevel, getAdvice } from './aqi.js';
 
 // shortcut for finding an element by its id
@@ -9,6 +9,9 @@ function render(data) {
   if (!level) {
     el('status').textContent = 'No reading available';
     return;
+  if (data.isSample) {
+  el('status').textContent += ' (SAMPLE DATA, not live)';
+}  
   }
 
   el('aqi-value').textContent = data.aqi;
@@ -24,7 +27,7 @@ function render(data) {
 }
 
 try {
-  render(await getCurrentAir(43.8563, 18.4131));
+  render(await getAirWithFallback(43.8563, 18.4131));
 } catch (error) {
   console.error(error);
   el('status').textContent = 'Could not load air quality data.';

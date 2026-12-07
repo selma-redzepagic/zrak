@@ -1,0 +1,8 @@
+{
+  "isSample": true,
+  "aqi": 160,
+  "city": { "name": "Sample station" },
+  "time": { "s": "not a real measurement" },
+  "iaqi": { "pm25": { "v": 160 }, "pm10": { "v": 70 } },
+  "attributions": [{ "name": "made-up sample data" }]
+}

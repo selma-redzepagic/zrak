@@ -11,3 +11,14 @@ export async function getCurrentAir(lat, lon) {
 
   return json.data;
 }
+
+export async function getAirWithFallback(lat, lon) {
+  try {
+    return await getCurrentAir(lat, lon);
+  } catch (error) {
+    console.warn('Live data failed, using sample data:', error);
+    const response = await fetch('data/fallback.json');
+    if (!response.ok) throw new Error('Fallback file not found');
+    return response.json();
+  }
+}
