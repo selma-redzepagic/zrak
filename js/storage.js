@@ -26,3 +26,7 @@ export function loadEntries() {
 export function saveEntries(entries) {
   localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries));
 }
+
+export function clearSettings() {
+  localStorage.removeItem(KEY);
+}

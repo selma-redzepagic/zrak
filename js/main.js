@@ -8,7 +8,7 @@ const el = id => document.getElementById(id);
 function render(data) {
   const level = getLevel(data.aqi);
   if (!level) {
-    el('status').textContent = 'No reading available';
+    el('status').textContent = t('noReading', 'No reading available');
     return;
   }
 
@@ -26,8 +26,8 @@ function render(data) {
   el('pm25').textContent = data.iaqi.pm25?.v ?? '-';
   el('pm10').textContent = data.iaqi.pm10?.v ?? '-';
   el('station').textContent =
-    `${data.city.name}, measured ${data.time.s}. ` +
-    `Sources: ${data.attributions.map(a => a.name).join(', ')}`;
+    `${data.city.name}, ${t('measured', 'measured')} ${data.time.s}. ` +
+    `${t('sources', 'Sources')}: ${data.attributions.map(a => a.name).join(', ')}`;
 
   if (data.isSample) {
     el('status').textContent += ` (${t('sample', 'SAMPLE DATA, not live')})`;
@@ -39,5 +39,5 @@ try {
   render(await getAirWithFallback(lat, lon));
 } catch (error) {
   console.error(error);
-  el('status').textContent = 'Could not load air quality data.';
+  el('status').textContent = t('airError', 'Could not load air quality data.');
 }

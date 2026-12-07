@@ -23,22 +23,23 @@
 </header>
 
   <main>
-  <h1>Settings</h1>
+  <h1 data-i18n="navSettings">Settings</h1>
   <form id="settings-form" novalidate>
     <p>
-      <label for="profile">Sensitivity profile</label>
+      <label for="profile" data-i18n="profileLabel">Sensitivity profile</label>
       <select id="profile">
-        <option value="general">General</option>
-        <option value="asthma">Asthma</option>
-        <option value="child">Child</option>
-        <option value="elderly">Elderly</option>
+        <option value="general" data-i18n="profileGeneral">General</option>
+        <option value="asthma" data-i18n="profileAsthma">Asthma</option>
+        <option value="child" data-i18n="profileChild">Child</option>
+        <option value="elderly" data-i18n="profileElderly">Elderly</option>
       </select>
     </p>
     <p>
-      <label for="threshold">Warn me above AQI</label>
+      <label for="threshold" data-i18n="thresholdLabel">Warn me above AQI</label>
       <input id="threshold" type="number" min="1" max="500">
     </p>
-    <button type="submit">Save</button>
+    <button type="submit" data-i18n="save">Save</button>
+    <button type="button" id="clear" data-i18n="reset">Reset settings</button>
     <p id="message" role="status"></p>
   </form>
 </main>
