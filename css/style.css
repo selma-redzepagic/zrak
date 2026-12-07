@@ -1,28 +1,112 @@
+/* Colours in one place, which makes dark mode easy later */
+:root {
+  --bg: #f4f7f8;
+  --card: #ffffff;
+  --text: #1d2a30;
+  --accent: #0b6e75;
+  --border: #d5dee1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Navbar ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1100; /* stays above the map */
+  background: var(--accent);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem;
+  padding: .5rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+}
+
+nav a:hover { background: rgba(255, 255, 255, .15); }
+nav a[aria-current="page"] { background: #fff; color: var(--accent); font-weight: 600; }
+
+/* ---------- Layout (phone first) ---------- */
 main {
   max-width: 40rem;
   margin: 0 auto;
   padding: 1rem;
   text-align: center;
-  font-family: system-ui, sans-serif;
 }
 
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; margin-top: 2rem; }
+a { color: var(--accent); }
+ul { text-align: left; padding-left: 1.25rem; }
+canvas { max-width: 100%; margin-top: 1rem; }
+
+section:not(.gauge), form, details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* ---------- Controls ---------- */
+button, input, select {
+  font: inherit;
+  min-height: 2.75rem; /* easy to tap */
+  padding: .4rem .8rem;
+  margin: .25rem;
+  border-radius: .5rem;
+  border: 1px solid var(--border);
+}
+
+input[type="checkbox"] { min-height: 0; }
+button { background: var(--accent); color: #fff; border: none; cursor: pointer; }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+
+#pledges { text-align: left; }
+#pledges label { display: inline-block; padding: .5rem 0; }
+#entries li { margin-bottom: .75rem; }
+
+/* ---------- Gauge ---------- */
 .gauge {
   width: 12rem;
   height: 12rem;
   margin: 1rem auto;
   border-radius: 50%;
-  background: #ddd;
+  background: var(--border);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
 }
 
-.gauge-value {
-  font-size: 4rem;
-  font-weight: bold;
-}
+.gauge-value { font-size: 4rem; font-weight: bold; line-height: 1; }
 
-#map { height: 60vh; }
-#legend { list-style: none; padding: 0; text-align: left; }
+/* ---------- Map ---------- */
+#map { height: 60vh; border-radius: .75rem; }
+#legend { list-style: none; padding: 0; }
 #legend span { display: inline-block; width: 1rem; height: 1rem; margin-right: .5rem; }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 48rem) {
+  main { max-width: 52rem; padding: 2rem; }
+  h1 { font-size: 2rem; }
+}
