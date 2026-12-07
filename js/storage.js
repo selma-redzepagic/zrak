@@ -12,3 +12,17 @@ export function loadSettings() {
 export function saveSettings(settings) {
   localStorage.setItem(KEY, JSON.stringify(settings));
 }
+
+const JOURNAL_KEY = 'zrak.journal';
+
+export function loadEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(JOURNAL_KEY)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveEntries(entries) {
+  localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries));
+}

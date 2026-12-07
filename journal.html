@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zrak · Health Journal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/journal.js"></script>
+
+<body>
+  <header>
+    <nav>
+      <a href="journal.html" aria-current >Health Journal</a>
+    </nav>
+  </header>
+
+  <main>
+  <h1>Health journal</h1>
+  <form id="journal-form" novalidate>
+    <p>Today's symptoms (1 = none, 5 = severe)</p>
+    <div id="fields"></div>
+    <button type="submit">Save</button>
+    <button type="reset">Cancel</button>
+    <p id="message" role="status"></p>
+  </form>
+  <ul id="entries"></ul>
+  <canvas id="journal-chart" role="img" aria-label="Symptoms compared with AQI"></canvas>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/journal.js"></script>
