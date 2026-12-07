@@ -6,6 +6,10 @@
   <title>Zrak · Dashboard</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/charts.js"></script>
+
 <body>
   <header>
     <nav>
@@ -25,6 +29,15 @@
   <p id="advice"></p>
   <p>PM2.5 index: <span id="pm25">-</span> · PM10 index: <span id="pm10">-</span></p>
   <p><small id="station"></small></p>
+
+  <section>
+   <h2>Trend (modelled)</h2>
+   <button type="button" id="btn-24h">24 hours</button>
+   <button type="button" id="btn-7d">7 days</button>
+   <canvas id="trend" aria-label="Air quality trend chart" role="img"></canvas>
+   <p id="chart-message"></p>
+   <p><small>Data: CAMS ENSEMBLE via Open-Meteo</small></p>
+  </section>
 </main>
 
   <footer></footer>
