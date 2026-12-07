@@ -10,16 +10,23 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="js/charts.js"></script>
 
+<script type="module" src="js/i18n.js"></script>
+
 <body>
   <header>
-    <nav>
-      <a href="index.html">Dashboard</a>
-    </nav>
-  </header>
+  <nav aria-label="Main">
+    <a href="index.html" data-i18n="navHome" aria-cuurent="page">Dashboard</a>
+    <a href="map.html" data-i18n="navMap">Map</a>
+    <a href="index.html#charts" data-i18n="navCharts">Charts</a>
+    <a href="journal.html" data-i18n="navJournal">Journal</a>
+    <a href="learn.html" data-i18n="navLearn">Learn</a>
+    <a href="action.html" data-i18n="navAction">Take Action</a>
+    <a href="settings.html" data-i18n="navSettings">Settings</a>
+  </nav>
+</header>
 
   <main>
-  <h1>Air quality now</h1>
-
+  <h1 data-i18n="airNow">Air quality now</h1>
   <section id="gauge" class="gauge" aria-live="polite">
     <span id="aqi-value" class="gauge-value">--</span>
     <span>AQI</span>
@@ -30,18 +37,21 @@
   <p>PM2.5 index: <span id="pm25">-</span> · PM10 index: <span id="pm10">-</span></p>
   <p><small id="station"></small></p>
 
-  <section>
-   <h2>Trend (modelled)</h2>
-   <button type="button" id="btn-24h">24 hours</button>
-   <button type="button" id="btn-7d">7 days</button>
-   <canvas id="trend" aria-label="Air quality trend chart" role="img"></canvas>
-   <p id="chart-message"></p>
-   <p><small>Data: CAMS ENSEMBLE via Open-Meteo</small></p>
+  <section id="charts">
+    <h2 data-i18n="trend">Trend</h2>
+    <button type="button" id="btn-24h" data-i18n="hours24">24 hours</button>
+    <button type="button" id="btn-7d" data-i18n="days7">7 days</button>
+    <canvas id="trend" aria-label="Air quality trend chart" role="img"></canvas>
+    <p id="chart-message"></p>
+    <p><small>Data: CAMS ENSEMBLE via Open-Meteo</small></p>
   </section>
 </main>
 
   <footer></footer>
 
   <script type="module" src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/charts.js"></script>
+  <script type="module" src="js/i18n.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import { WAQI_TOKEN } from './config.js';
 import { LEVELS, getLevel } from './aqi.js';
 import { loadSettings, saveSettings } from './storage.js';
+import { t } from './i18n.js';
 
 const message = document.getElementById('map-message');
 const map = L.map('map').setView([43.8563, 18.4131], 11);
@@ -13,8 +14,8 @@ for (const level of LEVELS) {
   const item = document.createElement('li');
   const swatch = document.createElement('span');
   swatch.style.backgroundColor = level.color;
-  item.append(swatch, level.label);
-  document.getElementById('legend').append(item);
+  item.append(swatch, t(`level_${level.key}`, level.label));
+  document.getElementById('legend').append(item); // this was missing
 }
 
 function addStation(s) {
@@ -24,12 +25,12 @@ function addStation(s) {
 
   const popup = document.createElement('div');
   const info = document.createElement('p');
-  info.textContent = `${s.station.name}: AQI ${aqi}, ${level.label}. Measured ${s.station.time}`;
+  info.textContent = `${s.station.name}: AQI ${aqi}, ${level.label}. ${t('measured', 'Measured')} ${s.station.time}`;
   const button = document.createElement('button');
-  button.textContent = 'Set as my neighbourhood';
+  button.textContent = t('setHome', 'Set as my neighbourhood');
   button.addEventListener('click', () => {
     saveSettings({ ...loadSettings(), lat: s.lat, lon: s.lon });
-    message.textContent = `Neighbourhood set to ${s.station.name}.`;
+    message.textContent = `${t('homeSet', 'Neighbourhood set to')} ${s.station.name}`;
   });
   popup.append(info, button);
 
@@ -45,5 +46,5 @@ try {
   json.data.forEach(addStation);
 } catch (error) {
   console.error(error);
-  message.textContent = 'Could not load stations.';
+  message.textContent = t('stationsError', 'Could not load stations.');
 }

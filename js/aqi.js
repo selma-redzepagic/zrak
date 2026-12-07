@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 export const LEVELS = [
   { max: 50,       key: 'good',          label: 'Good',                           color: '#009966', textColor: '#000' },
   { max: 100,      key: 'moderate',      label: 'Moderate',                       color: '#ffde33', textColor: '#000' },
@@ -18,10 +20,11 @@ const ADVICE = {
 
 export function getLevel(aqi) {
   if (!Number.isFinite(aqi)) return null;
-  return LEVELS.find(level => aqi <= level.max);
+  const level = LEVELS.find(l => aqi <= l.max);
+  return { ...level, label: t(`level_${level.key}`, level.label) };
 }
 
 export function getAdvice(levelKey, profile = 'general') {
   const group = profile === 'general' ? 'general' : 'sensitive';
-  return ADVICE[levelKey][group];
+  return t(`advice_${levelKey}_${group}`, ADVICE[levelKey][group]);
 }

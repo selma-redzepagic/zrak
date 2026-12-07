@@ -10,12 +10,20 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="js/charts.js"></script>
 
+<script type="module" src="js/i18n.js"></script>
+
 <body>
   <header>
-    <nav>
-      <a href="journal.html" aria-current >Health Journal</a>
-    </nav>
-  </header>
+  <nav aria-label="Main">
+    <a href="index.html" data-i18n="navHome">Dashboard</a>
+    <a href="map.html" data-i18n="navMap">Map</a>
+    <a href="index.html#charts" data-i18n="navCharts">Charts</a>
+    <a href="journal.html" data-i18n="navJournal" aria-current="page">Journal</a>
+    <a href="learn.html" data-i18n="navLearn">Learn</a>
+    <a href="action.html" data-i18n="navAction">Take Action</a>
+    <a href="settings.html" data-i18n="navSettings">Settings</a>
+  </nav>
+</header>
 
   <main>
   <h1>Health journal</h1>
@@ -32,3 +40,4 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="js/journal.js"></script>
+<script type="module" src="js/i18n.js"></script>

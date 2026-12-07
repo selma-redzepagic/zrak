@@ -10,12 +10,20 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="js/charts.js"></script>
 
+<script type="module" src="js/i18n.js"></script>
+
 <body>
   <header>
-    <nav>
-      <a href="learn.html" aria-current >Learn</a>
-    </nav>
-  </header>
+  <nav aria-label="Main">
+    <a href="index.html" data-i18n="navHome">Dashboard</a>
+    <a href="map.html" data-i18n="navMap">Map</a>
+    <a href="index.html#charts" data-i18n="navCharts">Charts</a>
+    <a href="journal.html" data-i18n="navJournal">Journal</a>
+    <a href="learn.html" data-i18n="navLearn" aria-current="page">Learn</a>
+    <a href="action.html" data-i18n="navAction">Take Action</a>
+    <a href="settings.html" data-i18n="navSettings">Settings</a>
+  </nav>
+</header>
 
   <main>
   <h1>Why is Sarajevo's air so bad?</h1>
@@ -59,3 +67,7 @@
 
   <p><a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health">WHO: outdoor air pollution and health</a></p>
 </main>
+
+<script type="module" src="js/i18n.js"></script>
+</body>
+</html>

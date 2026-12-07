@@ -1,6 +1,7 @@
 import { getAirWithFallback } from './api.js';
 import { getLevel, getAdvice } from './aqi.js';
 import { loadSettings } from './storage.js';
+import { t } from './i18n.js';
 
 const el = id => document.getElementById(id);
 
@@ -14,7 +15,7 @@ function render(data) {
   const settings = loadSettings();
   let advice = getAdvice(level.key, settings.profile);
   if (data.aqi > settings.threshold) {
-    advice = `Above your limit of ${settings.threshold}. ${advice}`;
+    advice = `${t('aboveLimit', 'Above your limit of')} ${settings.threshold}. ${advice}`;
   }
 
   el('aqi-value').textContent = data.aqi;
@@ -29,7 +30,7 @@ function render(data) {
     `Sources: ${data.attributions.map(a => a.name).join(', ')}`;
 
   if (data.isSample) {
-    el('status').textContent += ' (SAMPLE DATA, not live)';
+    el('status').textContent += ` (${t('sample', 'SAMPLE DATA, not live')})`;
   }
 }
 
