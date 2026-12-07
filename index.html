@@ -15,9 +15,18 @@
   </header>
 
   <main>
-    <h1>Air quality now</h1>
-    <p id="status">Loading...</p>
-  </main>
+  <h1>Air quality now</h1>
+
+  <section id="gauge" class="gauge" aria-live="polite">
+    <span id="aqi-value" class="gauge-value">--</span>
+    <span>AQI</span>
+  </section>
+
+  <p id="status">Loading...</p>
+  <p id="advice"></p>
+  <p>PM2.5 index: <span id="pm25">-</span> · PM10 index: <span id="pm10">-</span></p>
+  <p><small id="station"></small></p>
+</main>
 
   <footer></footer>
 
