@@ -119,4 +119,5 @@ Zrak has no accounts and no server of its own. Your settings, journal entries an
 ## Author
 
 Selma Redzepagic – Computer Science and Engineering, International University of Sarajevo
+
 Iman Maljic - Computer Science and Engineering, International University of Sarajevo
