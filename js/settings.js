@@ -1,3 +1,4 @@
+// validates, saves and resets user settings
 import { loadSettings, saveSettings, clearSettings } from './storage.js';
 import { t } from './i18n.js';
 
@@ -19,6 +20,7 @@ form.addEventListener('submit', event => {
     return;
   }
 
+  // keep the saved location
   saveSettings({ ...loadSettings(), profile: profile.value, threshold: value });
   message.textContent = t('saved', 'Saved.');
 });

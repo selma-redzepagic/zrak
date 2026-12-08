@@ -1,3 +1,4 @@
+// light and dark mode
 const KEY = 'zrak.theme';
 const dark = localStorage.getItem(KEY) === 'dark';
 

@@ -1,3 +1,4 @@
+// fills in the Dashboard gauge, advice and station details
 import { getAirWithFallback } from './api.js';
 import { getLevel, getAdvice } from './aqi.js';
 import { loadSettings } from './storage.js';

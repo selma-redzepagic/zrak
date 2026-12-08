@@ -1,8 +1,10 @@
+// reads and writes settings and journal data in localStorage
 const KEY = 'zrak.settings';
 const DEFAULTS = { profile: 'general', threshold: 150 };
 
 export function loadSettings() {
   try {
+    // saved vaules override the defaults
     return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
   } catch {
     return { ...DEFAULTS };

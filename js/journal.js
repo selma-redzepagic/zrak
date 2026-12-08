@@ -1,3 +1,4 @@
+// create, read, update and delete for daily symptom entries
 import { getCurrentAir } from './api.js';
 import { loadSettings, loadEntries, saveEntries } from './storage.js';
 import { t } from './i18n.js';
@@ -88,6 +89,7 @@ form.addEventListener('submit', async event => {
   }
 
   const scores = Object.fromEntries(SYMPTOMS.map(s => [s, Number(form.elements[s].value)]));
+  // YYYY-MM-DD in local time
   const date = editingDate ?? new Date().toLocaleDateString('sv-SE');
   const old = loadEntries().find(e => e.date === date);
   if (old && !editingDate) {

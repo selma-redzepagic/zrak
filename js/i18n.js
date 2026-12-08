@@ -1,3 +1,4 @@
+// switches between English and Bosnian
 import { translations } from './translations.js';
 import './theme.js';
 

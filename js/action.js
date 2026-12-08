@@ -1,3 +1,4 @@
+// remembers which pledges are ticked
 const KEY = 'zrak.pledges';
 const boxes = document.querySelectorAll('#pledges input');
 

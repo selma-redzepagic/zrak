@@ -1,3 +1,4 @@
+// turns an AQI number into a level, colour and advice
 import { t } from './i18n.js';
 
 export const LEVELS = [
@@ -20,6 +21,7 @@ const ADVICE = {
 
 export function getLevel(aqi) {
   if (!Number.isFinite(aqi)) return null;
+  // first level whose upper limit fits
   const level = LEVELS.find(l => aqi <= l.max);
   return { ...level, label: t(`level_${level.key}`, level.label) };
 }

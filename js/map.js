@@ -1,3 +1,4 @@
+// shows the stations on a Leaflet map and saves the chosen location 
 import { WAQI_TOKEN } from './config.js';
 import { LEVELS, getLevel } from './aqi.js';
 import { loadSettings, saveSettings } from './storage.js';
@@ -15,7 +16,7 @@ for (const level of LEVELS) {
   const swatch = document.createElement('span');
   swatch.style.backgroundColor = level.color;
   item.append(swatch, t(`level_${level.key}`, level.label));
-  document.getElementById('legend').append(item); // this was missing
+  document.getElementById('legend').append(item);
 }
 
 function addStation(s) {

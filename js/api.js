@@ -1,3 +1,4 @@
+// gets the current reading from WAQI
 import { WAQI_TOKEN } from './config.js';
 
 export async function getCurrentAir(lat, lon) {

@@ -1,3 +1,4 @@
+// draws the 24-hour and 7-day trend from Open-Meteo
 import { loadSettings } from './storage.js';
 import { t } from './i18n.js';
 
