@@ -89,7 +89,7 @@ form.addEventListener('submit', async event => {
   }
 
   const scores = Object.fromEntries(SYMPTOMS.map(s => [s, Number(form.elements[s].value)]));
-  // YYYY-MM-DD in local time
+  // sv-SE gives YYYY-MM-DD in local time
   const date = editingDate ?? new Date().toLocaleDateString('sv-SE');
   const old = loadEntries().find(e => e.date === date);
   if (old && !editingDate) {

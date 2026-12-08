@@ -4,7 +4,7 @@ const DEFAULTS = { profile: 'general', threshold: 150 };
 
 export function loadSettings() {
   try {
-    // saved vaules override the defaults
+    // saved values override the defaults
     return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
   } catch {
     return { ...DEFAULTS };
