@@ -88,7 +88,6 @@ zrak/
 │   └── style.css
 ├── data/
 │   ├── fallback.json       Sample reading used when live data fails
-│   └── translations.json   Translation draft (the app loads js/translations.js)
 └── js/
     ├── main.js        Dashboard logic
     ├── api.js         WAQI requests and fallback
@@ -102,7 +101,8 @@ zrak/
     ├── i18n.js        Language switching
     ├── translations.js  English and Bosnian strings
     ├── theme.js       Light/dark theme
-    └── config.js      (you create this) WAQI token
+    ├── config.js      git.ignore
+    └── config.example.js  example where you put your WAQI token
 ```
 
 ## Privacy
