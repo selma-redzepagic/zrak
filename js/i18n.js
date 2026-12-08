@@ -1,4 +1,6 @@
 import { translations } from './translations.js';
+import './theme.js';
+
 export const lang = localStorage.getItem('zrak.lang') === 'bs' ? 'bs' : 'en';
 
 const words = translations[lang];

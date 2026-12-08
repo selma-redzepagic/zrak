@@ -113,3 +113,19 @@ button { background: var(--accent); color: #fff; border: none; cursor: pointer; 
 
 #charts { scroll-margin-top: 8rem; }
 nav button { margin: 0; background: #fff; color: var(--accent); }
+
+/* ---------- Dark mode ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11191d;
+  --card: #1a262b;
+  --text: #e6eef0;
+  --border: #33474f;
+}
+
+:root[data-theme="dark"] main a { color: #6fd3da; }
+
+input, select {
+  background: var(--card);
+  color: var(--text);
+}
