@@ -1,10 +1,14 @@
 # Zrak
 
-**Zrak** (Bosnian for "air") is a small web app that shows Sarajevo's air quality in plain language, helps you decide what to do about it, and lets you track how it affects your own health.
+**Zrak** is a small web app that shows Sarajevo's air quality in plain language, helps you decide what to do about it, and lets you track how it affects your own health.
 
 Sarajevo regularly ranks among the most polluted cities in Europe in winter. The cause is a mix of its valley location, temperature inversions, household heating with coal and wood, and traffic. Zrak turns raw station data into something a resident can act on: a colour-coded reading, advice tailored to who you are, and a way to report illegal burning.
 
 Built as the final project for **CS412 Web Application Development** (Fall 2026) at the International University of Sarajevo. The topic is social responsibility, and the app uses only HTML, CSS and JavaScript, with no framework and no backend.
+
+## Demo
+
+https://github.com/user-attachments/assets/99d66c47-4599-4f9b-8c20-92638745fd70
 
 ## Features
 
